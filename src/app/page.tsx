@@ -125,14 +125,14 @@ export default function Home() {
             : "border-slate-200 bg-white/90"
         }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
-          <a href="#" className="flex items-center text-lg font-bold">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 md:px-10">
+          <a href="#" className="flex items-center text-base font-bold sm:text-lg">
             <Image
               src="/icone.png"
               alt="Logo Heze Market"
               width={400}
               height={400}
-              className="h-10 w-16 rounded-md object-contain"
+              className="h-8 w-12 rounded-md object-contain sm:h-10 sm:w-16"
             />
             <span>Market</span>
           </a>
@@ -153,7 +153,7 @@ export default function Home() {
             role="switch"
             aria-checked={isDarkMode}
             aria-label="Basculer le mode sombre"
-            className={`relative inline-flex h-8 w-16 items-center rounded-full border transition ${
+            className={`relative inline-flex h-7 w-14 items-center rounded-full border transition sm:h-8 sm:w-16 ${
               isDarkMode
                 ? "border-slate-600 bg-slate-800"
                 : "border-slate-300 bg-slate-100"
@@ -174,9 +174,9 @@ export default function Home() {
               ☾
             </span>
             <span
-              className={`inline-block h-6 w-6 transform rounded-full shadow-sm transition ${
+              className={`inline-block h-5 w-5 transform rounded-full shadow-sm transition sm:h-6 sm:w-6 ${
                 isDarkMode
-                  ? "translate-x-8 bg-slate-950"
+                  ? "translate-x-7 bg-slate-950 sm:translate-x-8"
                   : "translate-x-1 bg-white"
               }`}
             />
@@ -184,20 +184,22 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="mx-auto flex max-w-6xl flex-col gap-8 px-6 pb-20 pt-16 md:px-10 md:pt-20">
+      <section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 pt-12 sm:gap-8 sm:px-6 sm:pt-16 md:px-10 md:pt-20">
         <span
-          className={`w-fit rounded-full border px-4 py-1.5 text-sm font-semibold shadow-sm ${
+          className={`w-fit max-w-full self-center rounded-full border px-3 py-1 text-left text-xs font-semibold shadow-sm sm:px-4 sm:py-1.5 sm:text-sm md:self-start md:text-left ${
             isDarkMode
               ? "border-emerald-300/40 bg-emerald-400/10 text-emerald-200"
               : "border-emerald-300 bg-gradient-to-r from-emerald-50 via-white to-emerald-100 text-emerald-700"
           }`}
         >
-          ✨ Heze Market, votre boutique en ligne pour exposer vos produits
+          <span className="block w-3/4 md:w-auto">
+            ✨ Heze Market, votre boutique en ligne pour exposer vos produits
+          </span>
         </span>
         <div className="grid gap-10 md:grid-cols-2 md:items-center">
           <div className="space-y-6">
             <h1
-              className={`text-4xl font-bold tracking-tight md:text-4xl ${
+              className={`text-3xl font-bold tracking-tight sm:text-4xl md:text-4xl ${
                 isDarkMode ? "text-white" : "text-slate-950"
               }`}
             >
@@ -205,7 +207,7 @@ export default function Home() {
               moderne qui transforme les visites en commandes.
             </h1>
             <p
-              className={`max-w-xl text-lg ${
+              className={`max-w-xl text-base sm:text-lg ${
                 isDarkMode ? "text-slate-300" : "text-slate-600"
               }`}
             >
@@ -215,13 +217,13 @@ export default function Home() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="#inscription"
-                className="rounded-xl bg-emerald-400 px-6 py-3 text-center font-semibold text-slate-950 transition hover:bg-emerald-300"
+                className="rounded-xl bg-emerald-400 px-4 py-2.5 text-center text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 sm:px-6 sm:py-3 sm:text-base"
               >
                 Creer ma boutique gratuitement
               </a>
               <a
                 href="#offres"
-                className={`rounded-xl border px-6 py-3 text-center font-semibold transition ${
+                className={`rounded-xl border px-4 py-2.5 text-center text-sm font-semibold transition sm:px-6 sm:py-3 sm:text-base ${
                   isDarkMode
                     ? "border-slate-600 text-slate-100 hover:border-slate-300"
                     : "border-slate-300 text-slate-900 hover:border-slate-500"
@@ -232,21 +234,21 @@ export default function Home() {
             </div>
           </div>
           <div
-            className={`rounded-2xl border p-6 shadow-2xl ${
+            className={`rounded-2xl border p-4 shadow-xl sm:p-6 sm:shadow-2xl ${
               isDarkMode
                 ? "border-slate-800 bg-slate-900 shadow-black/20"
                 : "border-slate-200 bg-white shadow-slate-200/70"
             }`}
           >
             <h2
-              className={`text-lg font-semibold ${
+              className={`text-base font-semibold sm:text-lg ${
                 isDarkMode ? "text-white" : "text-slate-950"
               }`}
             >
               Parcours d'achat simplifie
             </h2>
             <ul
-              className={`mt-4 space-y-3 text-sm ${
+              className={`mt-3 space-y-2 text-xs sm:mt-4 sm:space-y-3 sm:text-sm ${
                 isDarkMode ? "text-slate-300" : "text-slate-600"
               }`}
             >
@@ -261,16 +263,16 @@ export default function Home() {
 
       <section
         id="fonctionnalites"
-        className={`border-y py-16 ${
+        className={`border-y py-12 sm:py-16 ${
           isDarkMode
             ? "border-slate-800 bg-slate-900/40"
             : "border-slate-200 bg-white"
         }`}
       >
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <div className="mb-10 max-w-2xl">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-10">
+          <div className="mb-8 max-w-2xl sm:mb-10">
             <h2
-              className={`text-3xl font-bold ${
+              className={`text-2xl font-bold sm:text-3xl ${
                 isDarkMode ? "text-white" : "text-slate-950"
               }`}
             >
@@ -284,7 +286,7 @@ export default function Home() {
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             <article
-              className={`rounded-2xl border p-7 shadow-sm ${
+              className={`rounded-2xl border p-5 shadow-sm sm:p-7 ${
                 isDarkMode
                   ? "border-slate-800 bg-slate-900"
                   : "border-slate-200 bg-white"
@@ -294,14 +296,14 @@ export default function Home() {
                 Cote client
               </span>
               <h3
-                className={`mt-4 text-xl font-semibold ${
+                className={`mt-3 text-lg font-semibold sm:mt-4 sm:text-xl ${
                   isDarkMode ? "text-white" : "text-slate-950"
                 }`}
               >
                 Une experience d'achat claire et rassurante
               </h3>
               <ul
-                className={`mt-5 space-y-3 text-sm leading-6 ${
+                className={`mt-4 space-y-2 text-sm leading-6 sm:mt-5 sm:space-y-3 ${
                   isDarkMode ? "text-slate-300" : "text-slate-600"
                 }`}
               >
@@ -314,7 +316,7 @@ export default function Home() {
               </ul>
             </article>
             <article
-              className={`rounded-2xl border p-7 shadow-sm ${
+              className={`rounded-2xl border p-5 shadow-sm sm:p-7 ${
                 isDarkMode
                   ? "border-slate-800 bg-slate-900"
                   : "border-slate-200 bg-white"
@@ -324,14 +326,14 @@ export default function Home() {
                 Cote commercant
               </span>
               <h3
-                className={`mt-4 text-xl font-semibold ${
+                className={`mt-3 text-lg font-semibold sm:mt-4 sm:text-xl ${
                   isDarkMode ? "text-white" : "text-slate-950"
                 }`}
               >
                 Une presence digitale pro et facile a gerer
               </h3>
               <ul
-                className={`mt-5 space-y-3 text-sm leading-6 ${
+                className={`mt-4 space-y-2 text-sm leading-6 sm:mt-5 sm:space-y-3 ${
                   isDarkMode ? "text-slate-300" : "text-slate-600"
                 }`}
               >
@@ -347,10 +349,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="offres" className="mx-auto max-w-6xl px-6 py-20 md:px-10">
-        <div className="mb-10 max-w-2xl">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="offres">
+        <div className="mb-8 max-w-2xl sm:mb-10">
           <h2
-            className={`text-3xl font-bold ${
+            className={`text-2xl font-bold sm:text-3xl ${
               isDarkMode ? "text-white" : "text-slate-950"
             }`}
           >
@@ -362,7 +364,7 @@ export default function Home() {
           </p>
         </div>
         <article
-          className={`mb-8 rounded-2xl border p-6 ${
+          className={`mb-8 rounded-2xl border p-4 sm:p-6 ${
             isDarkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
           }`}
         >
@@ -388,11 +390,11 @@ export default function Home() {
             ))}
           </ul>
         </article>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {offers.map((offer) => (
             <article
               key={offer.name}
-              className={`rounded-2xl border p-6 ${
+              className={`rounded-2xl border p-4 sm:p-6 ${
                 offer.highlighted
                   ? "border-emerald-300 bg-emerald-400/5"
                   : isDarkMode
@@ -401,13 +403,13 @@ export default function Home() {
               }`}
             >
               <h3
-                className={`text-xl font-semibold ${
+                className={`text-lg font-semibold sm:text-xl ${
                   isDarkMode ? "text-white" : "text-slate-950"
                 }`}
               >
                 {offer.name}
               </h3>
-              <p className="mt-1 text-2xl font-bold text-emerald-300">
+              <p className="mt-1 text-xl font-bold text-emerald-300 sm:text-2xl">
                 {offer.price}
               </p>
               <p
@@ -428,7 +430,7 @@ export default function Home() {
               </ul>
               <button
                 type="button"
-                className={`mt-6 w-full rounded-lg px-4 py-2 font-semibold transition ${
+                className={`mt-5 w-full rounded-lg px-3 py-2 text-sm font-semibold transition sm:mt-6 sm:px-4 sm:text-base ${
                   offer.highlighted
                     ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300"
                     : isDarkMode
@@ -441,11 +443,11 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-2">
           {extraOffers.map((offer) => (
             <article
               key={offer.title}
-              className={`relative overflow-hidden rounded-2xl border p-6 shadow-sm ${
+              className={`relative overflow-hidden rounded-2xl border p-4 shadow-sm sm:p-6 ${
                 isDarkMode
                   ? "border-slate-800 bg-slate-900"
                   : "border-slate-200 bg-white"
@@ -462,13 +464,13 @@ export default function Home() {
                   : "Accompagnement VIP"}
               </span>
               <h3
-                className={`mt-4 text-lg font-semibold ${
+                className={`mt-3 text-base font-semibold sm:mt-4 sm:text-lg ${
                   isDarkMode ? "text-white" : "text-slate-950"
                 }`}
               >
                 {offer.title}
               </h3>
-              <p className="mt-2 text-2xl font-extrabold text-emerald-400">
+              <p className="mt-2 text-xl font-extrabold text-emerald-400 sm:text-2xl">
                 {offer.price}
               </p>
               <ul
@@ -485,7 +487,7 @@ export default function Home() {
               </ul>
               <button
                 type="button"
-                className="mt-6 w-full rounded-lg bg-emerald-400 px-4 py-2 font-semibold text-slate-950 transition hover:bg-emerald-300"
+                className="mt-5 w-full rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 sm:mt-6 sm:px-4 sm:text-base"
               >
                 Choisir cette option
               </button>
@@ -496,16 +498,16 @@ export default function Home() {
 
       <section
         id="inscription"
-        className={`border-t py-20 ${
+        className={`border-t py-14 sm:py-20 ${
           isDarkMode
             ? "border-slate-800 bg-slate-900/60"
             : "border-slate-200 bg-slate-100"
         }`}
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2 md:px-10">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:gap-10 sm:px-6 md:grid-cols-2 md:px-10">
           <div className="space-y-4">
             <h2
-              className={`text-3xl font-bold ${
+              className={`text-2xl font-bold sm:text-3xl ${
                 isDarkMode ? "text-white" : "text-slate-950"
               }`}
             >
@@ -537,7 +539,7 @@ export default function Home() {
           </div>
 
           <form
-            className={`space-y-4 rounded-2xl border p-6 ${
+            className={`space-y-4 rounded-2xl border p-4 sm:p-6 ${
               isDarkMode
                 ? "border-slate-800 bg-slate-900"
                 : "border-slate-200 bg-white"
@@ -640,7 +642,7 @@ export default function Home() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-lg bg-emerald-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300"
+              className="w-full rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 sm:py-3 sm:text-base"
             >
               Creer mon compte Heze Market
             </button>
@@ -652,11 +654,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="temoignages" className="mx-auto max-w-6xl px-6 py-20 md:px-10">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="temoignages">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2
-              className={`text-3xl font-bold ${
+              className={`text-2xl font-bold sm:text-3xl ${
                 isDarkMode ? "text-white" : "text-slate-950"
               }`}
             >
@@ -668,7 +670,7 @@ export default function Home() {
             </p>
           </div>
           <div
-            className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+            className={`rounded-xl border px-3 py-2 text-xs font-medium sm:px-4 sm:py-3 sm:text-sm ${
               isDarkMode
                 ? "border-slate-800 bg-slate-900 text-slate-200"
                 : "border-slate-200 bg-white text-slate-700"
@@ -677,11 +679,11 @@ export default function Home() {
             ★★★★★ Satisfaction client
           </div>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {testimonials.map((testimonial) => (
             <article
               key={testimonial.name}
-              className={`rounded-2xl border p-6 shadow-sm ${
+              className={`rounded-2xl border p-4 shadow-sm sm:p-6 ${
                 isDarkMode
                   ? "border-slate-800 bg-slate-900"
                   : "border-slate-200 bg-white"
