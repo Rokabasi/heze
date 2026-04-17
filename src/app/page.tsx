@@ -1,10 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const revealElements = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
+    if (!revealElements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
 
   const offers = [
     {
@@ -119,7 +140,7 @@ export default function Home() {
       }`}
     >
       <header
-        className={`sticky top-0 z-20 border-b backdrop-blur ${
+        className={`reveal-on-scroll sticky top-0 z-20 border-b backdrop-blur ${
           isDarkMode
             ? "border-slate-800 bg-slate-950/85"
             : "border-slate-200 bg-white/90"
@@ -184,7 +205,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 pt-12 sm:gap-8 sm:px-6 sm:pt-16 md:px-10 md:pt-20">
+      <section className="reveal-on-scroll reveal-delay-1 mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 pt-12 sm:gap-8 sm:px-6 sm:pt-16 md:px-10 md:pt-20">
         <span
           className={`w-fit max-w-full self-center rounded-full border px-3 py-1 text-left text-xs font-semibold shadow-sm sm:px-4 sm:py-1.5 sm:text-sm md:self-start md:text-left ${
             isDarkMode
@@ -263,7 +284,7 @@ export default function Home() {
 
       <section
         id="fonctionnalites"
-        className={`border-y py-12 sm:py-16 ${
+        className={`reveal-on-scroll reveal-delay-2 border-y py-12 sm:py-16 ${
           isDarkMode
             ? "border-slate-800 bg-slate-900/40"
             : "border-slate-200 bg-white"
@@ -349,7 +370,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="offres">
+      <section className="reveal-on-scroll reveal-delay-3 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="offres">
         <div className="mb-8 max-w-2xl sm:mb-10">
           <h2
             className={`text-2xl font-bold sm:text-3xl ${
@@ -498,7 +519,7 @@ export default function Home() {
 
       <section
         id="inscription"
-        className={`border-t py-14 sm:py-20 ${
+        className={`reveal-on-scroll border-t py-14 sm:py-20 ${
           isDarkMode
             ? "border-slate-800 bg-slate-900/60"
             : "border-slate-200 bg-slate-100"
@@ -654,7 +675,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="temoignages">
+      <section className="reveal-on-scroll reveal-delay-1 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-10" id="temoignages">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2
@@ -719,7 +740,7 @@ export default function Home() {
       </section>
 
       <footer
-        className={`border-t ${
+        className={`reveal-on-scroll reveal-delay-2 border-t ${
           isDarkMode
             ? "border-slate-800 bg-slate-950"
             : "border-slate-200 bg-white"
